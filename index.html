@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Plot Sales Map</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+#map {
+height: 100vh;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([0.5143, 35.2698], 13); // Eldoret coordinates
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19
+}).addTo(map);
+
+fetch('plots.geojson')
+.then(res => res.json())
+.then(data => {
+
+L.geoJSON(data, {
+
+onEachFeature: function(feature, layer){
+
+var popup =
+"<b>Plot:</b> " + feature.properties.plot_no +
+"<br><b>Size:</b> " + feature.properties.size +
+"<br><b>Price:</b> KSh " + feature.properties.price +
+"<br><b>Status:</b> " + feature.properties.status;
+
+layer.bindPopup(popup);
+
+}
+
+}).addTo(map);
+
+});
+
+</script>
+
+</body>
+</html>
